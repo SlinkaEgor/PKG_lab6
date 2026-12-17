@@ -1,0 +1,122 @@
+* { box-sizing: border-box }
+:root { font: 14px "Segoe UI", Arial, sans-serif; color: #172945; background: #edf2f8; accent-color: #2566de }
+body, h2, h3 { margin: 0 }
+main { max-width: 1850px; margin: auto; padding: 18px }
+header, section, .mainView { background: white; border: 1px solid #d6dfeb; border-radius: 14px }
+header, .switch, form, .detail, .tools, .viewTop, .zoom, .tools label, .angle { display: flex; align-items: center }
+header { gap: 24px; padding: 12px 16px; flex-wrap: wrap; margin-bottom: 14px }
+form, .detail, .angle { gap: 10px }
+button, input, select { font: inherit; color: inherit; min-width: 0 }
+button, select, input[type=number] { border: 1px solid #cfd9e7; border-radius: 8px; background: white; padding: 8px 10px }
+button, select, summary, input[type=range], input[type=checkbox] { cursor: pointer }
+button { font-weight: 600 }
+button:hover { background: #edf4ff; color: #174ca6 }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 2px solid #5395fe; outline-offset: 2px }
+.switch { background: #edf2f8; border-radius: 10px; padding: 3px }
+.switch button { border: 0; background: transparent; padding: 7px 16px; color: #51637b }
+.switch [aria-pressed=true] { background: white; color: #174eb7; box-shadow: 0 1px 4px #1a315323 }
+.primary { background: #235fd2; color: white; border-color: #235fd2; padding-inline: 16px }
+.primary:hover { color: white; background: #174db0 }
+#seed { width: 106px }
+.detail, form label { font-weight: 600 }
+.detail input { flex: 1; width: 106px }
+output { font-variant-numeric: tabular-nums }
+.detail output { min-width: 24px; color: #245eca }
+.modes { margin-left: auto }
+[hidden], #error:empty { display: none }
+.workspace { display: grid; grid-template-columns: 308px minmax(0,1fr); align-items: start; gap: 14px }
+aside, article, .projections { display: grid; gap: 12px; min-width: 0 }
+aside section { padding: 17px }
+h2 { font-size: 17px; font-weight: 650; letter-spacing: -.3px }
+.triple, .field { display: block; margin-top: 13px; font-size: 13px; font-weight: 600 }
+.inputs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 6px }
+.inputs label { position: relative; display: flex; align-items: center }
+.inputs span { position: absolute; left: 9px; font-weight: 700; pointer-events: none }
+.inputs label:nth-child(1) span { color: #c03d42 }
+.inputs label:nth-child(2) span { color: #06825d }
+.inputs label:nth-child(3) span { color: #245eca }
+.inputs input, select { width: 100%; font-size: 14px; font-weight: 400 }
+.inputs input { padding: 8px 3px 8px 25px; background: #f9fbfe; appearance: textfield }
+.inputs input::-webkit-inner-spin-button { appearance: none }
+select { margin-top: 6px; font-size: 13px; padding-left: 7px }
+summary { font-weight: 600; list-style: none }
+summary::after { content: '+'; float: right; font-size: 18px; color: #627895; line-height: 1 }
+details[open] summary::after { content: '−' }
+#rotation { margin-top: 16px; border-top: 1px solid #e0e7f0; padding-top: 14px }
+.angle, details .detail { margin-top: 13px; font-size: 13px }
+.angle input[type=range] { width: 100px; flex: 1 }
+#turn { width: 70px }
+.reset { width: 100%; color: #2453a2; margin-top: 15px; font-size: 13px }
+#error { color: #ae2130; padding-top: 12px; font-size: 13px }
+#matrix { margin-top: 16px; display: grid; grid-template-columns: repeat(4,1fr); position: relative; padding: 3px 5px; gap: 8px 0; text-align: center; font: 13px Consolas, monospace }
+#matrix::before, #matrix::after { content: ''; position: absolute; width: 6px; top: 0; bottom: 0; border: 2px solid #8a9db7 }
+#matrix::before { left: 0; border-right: 0 }
+#matrix::after { right: 0; border-left: 0 }
+#matrix span { min-width: 0; align-self: center; overflow-wrap: anywhere }
+.mainView { position: relative; background: radial-gradient(ellipse at 50% 32%,#243f61,#101c31 80%); color: white; overflow: hidden; border-color: #152942; height: clamp(338px,46vh,650px) }
+canvas { display: block; width: 100%; min-width: 0 }
+#perspective { height: 100%; cursor: grab; touch-action: none }
+#perspective:active { cursor: grabbing }
+.viewTop, .zoom { position: absolute; z-index: 1 }
+.viewTop { top: 13px; left: 17px; right: 13px; justify-content: space-between; pointer-events: none }
+.viewTop h2 { font-size: 15px; text-shadow: 0 1px 4px #152942 }
+.tools, .zoom { pointer-events: auto; color: #f1f6ff; font-size: 13px; background: #101f35d9; border-radius: 9px; padding: 3px; border: 1px solid #ffffff24 }
+.tools { gap: 7px; padding-left: 10px }
+.tools label { gap: 4px }
+.tools input { accent-color: #589bfe }
+.mainView button { color: white; background: transparent; border: 0; font: 20px/1 "Segoe UI Symbol",sans-serif; padding: 4px 7px }
+.mainView button:hover { background: #ffffff21 }
+.zoom { bottom: 13px; right: 13px; gap: 4px }
+.zoom output { width: 40px; text-align: center }
+.mainView.large { position: fixed; inset: 10px; height: auto; z-index: 3; box-shadow: 0 0 0 20px #111f33 }
+.projections { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.projections section { overflow: hidden; background: #f9fbfe }
+h3 { padding: 10px 14px; background: white; font-size: 14px; font-weight: 600; border-bottom: 1px solid #e3eaf3 }
+h3 span { float: right; font-weight: 500; color: #5a7398 }
+.projections canvas { height: clamp(174px,24vh,380px) }
+.stats { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 15px 20px; gap: 12px 15px }
+.stats small { display: block; font-size: 12px; color: #556981; margin-bottom: 5px }
+.stats strong { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums }
+#check { color: #087c59 }
+#check.invalid { color: #b42433 }
+#params { font-size: 13px; color: #536882; display: flex; flex-wrap: wrap; gap: 8px 19px; padding: 0 4px 4px }
+@media (max-width: 1150px) {
+    main { padding: 10px }
+    header { gap: 12px }
+    .switch button { padding-inline: 11px }
+    .workspace { grid-template-columns: 278px minmax(0,1fr); gap: 10px }
+    aside section { padding: 13px }
+    .stats { display: grid; grid-template-columns: 1fr 1.6fr 1fr }
+    #matrix { font-size: 12px }
+}
+@media (max-width: 900px) {
+    .workspace { display: flex; flex-direction: column }
+    article, aside { width: 100% }
+    aside { order: 2; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start }
+    aside section:first-child { grid-row: span 2 }
+    .modes { margin-left: 0 }
+    .projections canvas { height: 22vw }
+}
+@media (max-width: 620px) {
+    aside { display: flex; flex-direction: column }
+    aside section { width: 100% }
+    header { padding: 10px; justify-content: space-between; gap: 9px }
+    form { order: 3; width: 100% }
+    #seed { flex: 1 }
+    .detail { order: 4; width: 100% }
+    .switch button { font-size: 13px; padding-inline: 8px }
+    .mainView { height: 96vw }
+    .viewTop { left: 9px; right: 8px; top: 8px }
+    .viewTop h2 { font-size: 13px }
+    .tools { gap: 2px; padding-left: 2px; font-size: 11px }
+    .tools label { gap: 0 }
+    .mainView button { font-size: 18px; padding: 4px }
+    .projections { gap: 4px }
+    .projections canvas { height: 34vw }
+    h3 { font-size: 12px; padding: 6px }
+    h3 span { float: none; display: block }
+    .stats { padding: 12px; gap: 10px; grid-template-columns: repeat(4,1fr) }
+    .stats div:nth-child(n+5) { grid-column: span 2 }
+    .stats small { font-size: 10px }
+    .stats strong { font-size: 12px }
+}
